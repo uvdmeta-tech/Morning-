@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21152f">
+<title>A Morning Made for Ashi 💜</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#170f25;color:#fff5f1;font-family:Georgia,serif}
+body{overflow-x:hidden}
+.scene{
+ min-height:100svh;display:none;position:relative;isolation:isolate;
+ overflow:hidden;align-items:center;justify-content:center;padding:30px 17px
+}
+.scene.active{display:flex;animation:pageBloom 1.4s cubic-bezier(.2,.8,.2,1) both}
+.scene:before{
+ content:"";position:absolute;inset:0;z-index:-5;
+ background:linear-gradient(180deg,rgba(35,22,48,.08),rgba(29,18,42,.28) 42%,rgba(17,12,29,.91)),
+ radial-gradient(ellipse at 50% 8%,#fff1c8 0%,#f4c1d4 25%,#a58bb9 53%,#514064 78%,#1b1429 100%);
+}
+.scene.garden:before{
+ background:linear-gradient(180deg,rgba(35,20,46,.02),rgba(23,16,36,.86)),
+ radial-gradient(ellipse at 50% 8%,#fff0c8,#efbad6 27%,#a38ab8 57%,#29213f 100%);
+}
+.scene.evening:before{
+ background:linear-gradient(180deg,rgba(21,13,36,.04),rgba(20,13,34,.91)),
+ radial-gradient(ellipse at 50% 8%,#f7d0dc,#a58bb8 33%,#514064 66%,#191327 100%);
+}
+.sun{
+ position:absolute;z-index:-4;width:min(62vw,330px);aspect-ratio:1;
+ border-radius:50%;top:3%;left:50%;transform:translateX(-50%);
+ background:radial-gradient(circle,#fffce4 0%,#ffeab3 38%,rgba(255,205,177,.35) 69%,transparent 72%);
+ filter:drop-shadow(0 0 45px #ffe0b4);animation:sunrise 3s ease both;
+}
+.sun-rays{
+ position:absolute;z-index:-4;width:min(85vw,460px);aspect-ratio:1;
+ top:-2%;left:50%;transform:translateX(-50%);border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,237,190,.13) 0deg 3deg,transparent 3deg 15deg);
+ mask-image:radial-gradient(circle,transparent 37%,black 55%,transparent 73%);
+ animation:raysRotate 90s linear infinite;
+}
+.horizon{
+ position:absolute;z-index:-3;bottom:-3%;left:-10%;width:120%;height:35%;
+ background:linear-gradient(180deg,rgba(70,76,71,.1),#34483c 70%,#172a2a);
+ clip-path:ellipse(70% 55% at 50% 100%);
+}
+.hill{
+ position:absolute;z-index:-2;bottom:0;left:-20%;width:140%;height:27%;
+ background:linear-gradient(160deg,#71627a,#273b39 65%);
+ clip-path:ellipse(65% 55% at 50% 100%);opacity:.78;
+}
+.card{
+ position:relative;width:min(690px,100%);
+ padding:clamp(27px,6vw,54px);text-align:center;
+ border:1px solid rgba(255,239,255,.48);border-radius:30px;
+ background:linear-gradient(145deg,rgba(54,37,68,.69),rgba(30,22,48,.77));
+ box-shadow:0 24px 90px rgba(10,5,22,.43),inset 0 1px 0 rgba(255,255,255,.24);
+ backdrop-filter:blur(16px);animation:cardFloat 7s ease-in-out infinite;
+}
+.card:before{
+ content:"";position:absolute;inset:8px;border:1px solid rgba(255,222,238,.18);
+ border-radius:23px;pointer-events:none;
+}
+.eyebrow{
+ font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;
+ color:#f8d9ec;margin-bottom:17px
+}
+h1{
+ font-size:clamp(40px,10vw,72px);line-height:1.02;font-weight:400;
+ margin:0 0 20px;color:#fff7ef;text-shadow:0 3px 25px rgba(255,205,226,.3)
+}
+h2{
+ font-size:clamp(30px,7.5vw,48px);line-height:1.08;font-weight:400;
+ color:#ffe4f0;margin:0 0 19px;text-shadow:0 3px 20px #3a244a
+}
+p{
+ max-width:550px;margin:13px auto;color:#fff0f5;
+ font-size:clamp(17px,4.3vw,21px);line-height:1.75
+}
+.small{font-size:13px;letter-spacing:.07em;color:#e9d4ed}
+.flower{
+ font-size:47px;display:block;margin:0 auto 14px;
+ filter:drop-shadow(0 5px 14px #eeb6d8);animation:bloom 4s ease-in-out infinite
+}
+.divider{
+ width:90px;height:1px;margin:23px auto;
+ background:linear-gradient(90deg,transparent,#ffe4b7,transparent)
+}
+.signature{font-size:20px!important;font-style:italic;color:#ffdaeb}
+.lilies{
+ font-size:clamp(25px,6vw,39px);letter-spacing:7px;margin:18px 0;
+ filter:drop-shadow(0 4px 10px #25162e)
+}
+.actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:26px}
+button{
+ font:600 13px Arial,sans-serif;letter-spacing:.04em;
+ border:1px solid rgba(255,245,255,.55);border-radius:99px;
+ padding:14px 23px;background:linear-gradient(135deg,#ffe0ec,#d9bafa);
+ color:#382541;box-shadow:0 8px 28px rgba(10,5,20,.25);
+ cursor:pointer;transition:transform .3s,filter .3s
+}
+button:hover{filter:brightness(1.1);transform:translateY(-3px)}
+button:active{transform:scale(.96)}
+.progress{
+ height:3px;position:fixed;z-index:80;top:0;left:0;width:0;
+ background:linear-gradient(90deg,#ffbedb,#fff0bc,#d8b5ff);
+ box-shadow:0 0 12px #ffe0ef;transition:width .8s
+}
+.topbtn{position:fixed;z-index:90;right:12px;top:12px}
+.topbtn button{
+ padding:9px 13px;background:rgba(39,25,53,.75);
+ color:#fff0fa;font-size:11px
+}
+.layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.petal,.butterfly,.heart,.twinkle{position:absolute;will-change:transform,opacity}
+.petal{
+ top:-12vh;color:#ffe0ed;text-shadow:0 0 12px #ffd2e7;
+ animation:petalFall linear infinite
+}
+.butterfly{
+ left:-12vw;top:25vh;font-size:25px;
+ filter:drop-shadow(0 0 8px #ffd4f0);
+ animation:butterflyFly 18s ease-in-out infinite
+}
+.butterfly.b2{top:68vh;font-size:19px;animation-duration:24s;animation-delay:-9s}
+.heart{
+ bottom:-8vh;color:#ffc9e4;font-size:17px;
+ animation:heartRise linear infinite
+}
+.twinkle{color:#fff4d2;font-size:13px;animation:twinkle 3s ease-in-out infinite}
+
+/* Magical sun transition */
+.transition{
+ position:fixed;inset:0;z-index:100;display:flex;
+ align-items:center;justify-content:center;flex-direction:column;
+ background:radial-gradient(circle,#f8dcae 0%,#b994b5 45%,#241832 100%);
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .8s,visibility .8s;
+}
+.transition.show{opacity:1;visibility:visible}
+.transition-sun{
+ width:min(54vw,240px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#fffef0 0%,#fff0bd 40%,#f7c3ba 68%,rgba(255,217,198,.12) 73%,transparent 75%);
+ box-shadow:0 0 35px #fff0bd,0 0 90px #ffdcaf,0 0 160px rgba(255,213,193,.55);
+ position:relative;
+}
+.transition-sun:before,.transition-sun:after{
+ content:"";position:absolute;inset:-23%;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,244,203,.6) 0deg 3deg,transparent 3deg 18deg);
+ mask-image:radial-gradient(circle,transparent 42%,black 55%,transparent 72%);
+}
+.transition-sun:after{inset:-42%;opacity:.35;transform:rotate(10deg)}
+.transition.show .transition-sun{animation:sunTurn 8s linear infinite,sunGlow 2.5s ease-in-out infinite}
+.transition-message{
+ text-align:center;margin:38px 22px 0;max-width:440px;
+ font-size:clamp(23px,6vw,35px);font-style:italic;
+ color:#fff9ed;text-shadow:0 3px 25px #5a3a62;
+ opacity:0;transform:translateY(15px);
+}
+.transition.show .transition-message{animation:messageReveal 1.2s .5s ease forwards}
+.transition-sub{
+ margin-top:13px;font:10px Arial,sans-serif;letter-spacing:.25em;
+ color:#fff0e9;opacity:0
+}
+.transition.show .transition-sub{animation:messageReveal 1s 1.2s ease forwards}
+
+/* Hideable song player */
+.music-widget{
+ position:fixed;z-index:95;right:13px;bottom:16px;
+ display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+ font-family:Arial,sans-serif;
+}
+.music-toggle{
+ border:1px solid rgba(255,238,255,.65);
+ background:linear-gradient(135deg,#ffe0ec,#d9bafa);
+ color:#382541;padding:13px 18px;border-radius:50px;
+ box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+.music-panel{
+ display:none;width:min(340px,calc(100vw - 26px));
+ padding:13px;border-radius:20px;
+ background:linear-gradient(145deg,rgba(55,37,72,.97),rgba(27,19,43,.98));
+ border:1px solid rgba(255,231,247,.55);
+ box-shadow:0 15px 45px rgba(0,0,0,.48);
+ backdrop-filter:blur(18px);
+}
+.music-panel.open{display:block;animation:musicReveal .4s ease both}
+.music-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;margin-bottom:10px;color:#ffe7f2;
+ font-size:14px;font-weight:bold;
+}
+.music-heading span{font-size:12px;color:#e8cde7;font-weight:normal}
+.music-close{
+ padding:7px 12px;font-size:11px;
+ background:rgba(255,225,241,.16);color:#fff;
+ border-color:rgba(255,255,255,.35);
+}
+.music-frame{
+ width:100%;aspect-ratio:16/9;border:0;border-radius:12px;
+ display:block;background:#171020;
+}
+.music-note{
+ font-size:11px;color:#ead8ed;text-align:center;
+ margin:10px 3px 2px;line-height:1.5;
+}
+@keyframes musicReveal{
+ from{opacity:0;transform:translateY(12px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes pageBloom{
+ 0%{opacity:0;filter:blur(12px);transform:scale(1.04)}
+ 100%{opacity:1;filter:blur(0);transform:scale(1)}
+}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sunrise{
+ from{opacity:0;transform:translate(-50%,35px) scale(.72)}
+ to{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@keyframes raysRotate{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes bloom{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+@keyframes petalFall{
+ 0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}
+ 12%{opacity:.85}
+ 100%{transform:translate3d(15vw,115vh,0) rotate(540deg);opacity:0}
+}
+@keyframes butterflyFly{
+ 0%{transform:translate(-15vw,0) rotate(-8deg)}
+ 25%{transform:translate(28vw,-8vh) rotate(12deg)}
+ 50%{transform:translate(58vw,4vh) rotate(-5deg)}
+ 75%{transform:translate(95vw,-9vh) rotate(10deg)}
+ 100%{transform:translate(120vw,0) rotate(-8deg)}
+}
+@keyframes heartRise{
+ 0%{transform:translateY(0) scale(.7);opacity:0}
+ 15%{opacity:.65}
+ 100%{transform:translateY(-115vh) translateX(35px) scale(1.2);opacity:0}
+}
+@keyframes twinkle{
+ 0%,100%{opacity:.15;transform:scale(.6)}
+ 50%{opacity:.9;transform:scale(1.5)}
+}
+@keyframes sunTurn{to{transform:rotate(360deg)}}
+@keyframes sunGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@keyframes messageReveal{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="topbtn"><button id="soundBtn">♫ Chime: off</button></div>
+
+<!-- Song button and hideable player -->
+<div class="music-widget">
+ <div class="music-panel" id="musicPanel">
+  <div class="music-heading">
+   <div>♫ A little song for Ashi<br><span>She & Him · I Thought I Saw Your Face Today</span></div>
+   <button class="music-close" onclick="hideMusic()">Hide player</button>
+  </div>
+  <iframe
+   class="music-frame"
+   id="musicFrame"
+   src="about:blank"
+   title="A little song for Ashi"
+   allow="autoplay; encrypted-media; picture-in-picture"
+   allowfullscreen>
+  </iframe>
+  <div class="music-note">A little melody, just for my little lily 💜</div>
+ </div>
+ <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">♫ Open song</button>
+</div>
+
+<div class="layer" id="effects">
+ <span class="butterfly">🦋</span>
+ <span class="butterfly b2">🦋</span>
+</div>
+
+<div class="transition" id="transition">
+ <div class="transition-sun"></div>
+ <div class="transition-message" id="transitionMessage"></div>
+ <div class="transition-sub">A LITTLE SUNSHINE FOR MY LITTLE LILY</div>
+</div>
+
+<section class="scene active">
+ <div class="sun"></div><div class="sun-rays"></div>
+ <div class="horizon"></div><div class="hill"></div>
+ <div class="card">
+  <span class="flower">🌷</span>
+  <div class="eyebrow">A little morning wish · made for Ashi</div>
+  <h1>Good Morning,<br>My Little Lily</h1>
+  <p>Good morning to the girl whose smile I always want to see, whose happiness I always wish for, and whose presence makes even an ordinary day feel a little more beautiful.</p>
+  <div class="divider"></div>
+  <p class="small">A little garden of words, made with all my affection.</p>
+  <div class="actions"><button onclick="next()">Open your little surprise ✨</button></div>
+ </div>
+</section>
+
+<section class="scene garden">
+ <div class="sun"></div><div class="sun-rays"></div>
+ <div class="horizon"></div><div class="hill"></div>
+ <div class="card">
+  <span class="flower">🦋</span>
+  <div class="eyebrow">Chapter I · My favourite sight</div>
+  <h2>Your smile, always</h2>
+  <p>I don't think you understand how much I love seeing you smile. I wish I could see that beautiful smile in the morning, in the afternoon, and in every little moment in between.</p>
+  <p>Not because I need a reason to be happy, but because knowing you're happy makes my own day feel softer.</p>
+  <div class="lilies">🌷 ✿ 🌷</div>
+  <div class="actions"><button onclick="next()">Next, pretty girl 💗</button></div>
+ </div>
+</section>
+
+<section class="scene">
+ <div class="sun"></div><div class="sun-rays"></div>
+ <div class="horizon"></div><div class="hill"></div>
+ <div class="card">
+  <span class="flower">☀️</span>
+  <div class="eyebrow">Chapter II · A little confession</div>
+  <h2>A tiny wish of mine</h2>
+  <p>I wish your mornings begin with peace, your afternoons are filled with little reasons to laugh, and your evenings leave you with a heart that feels light.</p>
+  <p>And if I get to be one of the reasons behind that pretty smile of yours, well… I'll consider my day a success. Don't let it get to your head, princess. 😌</p>
+  <div class="divider"></div>
+  <p class="small">Although, between us, you already know you're special.</p>
+  <div class="actions"><button onclick="next()">There's more, lily 🌸</button></div>
+ </div>
+</section>
+
+<section class="scene garden">
+ <div class="sun"></div><div class="sun-rays"></div>
+ <div class="horizon"></div><div class="hill"></div>
+ <div class="card">
+  <span class="flower">🌸</span>
+  <div class="eyebrow">Chapter III · Everything about you</div>
+  <h2>Little things I adore</h2>
+  <p>Your expressions, your laugh, your silly jokes, your playful teasing, and the way you make even the smallest conversations memorable.</p>
+  <p>I adore the real you—the cheerful you, the quiet you, the stubborn you, and even the dramatic little princess who sometimes refuses to admit she's being adorable.</p>
+  <p>You don't have to be anything other than yourself. That's already someone worth smiling about.</p>
+  <div class="lilies">🪻 💜 🪻</div>
+  <div class="actions"><button onclick="next()">One more little thought…</button></div>
+ </div>
+</section>
+
+<section class="scene evening">
+ <div class="sun"></div><div class="sun-rays"></div>
+ <div class="horizon"></div><div class="hill"></div>
+ <div class="card">
+  <span class="flower">💌</span>
+  <div class="eyebrow">Chapter IV · From my heart</div>
+  <h2>If I could wish you anything</h2>
+  <p>I'd wish you a thousand peaceful mornings, countless reasons to laugh, and the kind of happiness that stays even after the day gets difficult.</p>
+  <p>Whenever life feels a little too heavy, I hope you remember that you deserve gentleness, patience, kindness, and every beautiful thing this world has to offer.</p>
+  <div class="divider"></div>
+  <p class="signature">And I'll always be cheering for your smile,<br>your uv 💜</p>
+  <div class="actions"><button onclick="next()">Your final little page 🌷</button></div>
+ </div>
+</section>
+
+<section class="scene garden">
+ <div class="sun"></div><div class="sun-rays"></div>
+ <div class="horizon"></div><div class="hill"></div>
+ <div class="card">
+  <span class="flower">💜</span>
+  <div class="eyebrow">The last page · Just for Ashi</div>
+  <h2>Have the sweetest day</h2>
+  <p>Good morning once again, my little lily. May today bring you unexpected happiness, warm moments, lovely surprises, and a thousand reasons to smile.</p>
+  <p>Take care of that precious heart of yours, be gentle with yourself, and never forget how beautifully you brighten the little world around you.</p>
+  <div class="lilies">🌷 🦋 🌷</div>
+  <p class="signature">I hope I get to see your smile every day.<br>With affection, your uv 💗</p>
+  <div class="actions"><button onclick="restart()">Read it again ↻</button></div>
+ </div>
+</section>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const transition=document.getElementById('transition');
+const transitionMessage=document.getElementById('transitionMessage');
+
+const romanticMessages=[
+ "Oh, my Ashi…<br>how does someone become this beautiful without even trying? 💗",
+ "My little lily,<br>even the morning sun looks softer beside your sweetness. 🌷",
+ "If happiness had a face,<br>I think it would look a little like you. 💕",
+ "Oh, princess…<br>I hope today gives you a thousand reasons to smile. 🦋",
+ "Somehow, my favourite part of every day<br>is simply knowing you exist. 💜",
+ "Keep shining, my Ashi…<br>the world feels prettier with your smile in it. ☀️"
+];
+
+let page=0;
+let changing=false;
+let messageIndex=0;
+
+function updateProgress(){
+ document.getElementById('progress').style.width=
+ ((page+1)/scenes.length*100)+'%';
+}
+
+function changePage(target){
+ if(changing)return;
+ changing=true;
+
+ transitionMessage.innerHTML=romanticMessages[messageIndex];
+ messageIndex=(messageIndex+1)%romanticMessages.length;
+
+ transition.classList.remove('show');
+ void transition.offsetWidth;
+ transition.classList.add('show');
+
+ setTimeout(()=>{
+  scenes[page].classList.remove('active');
+  page=target;
+  scenes[page].classList.add('active');
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+ },2100);
+
+ setTimeout(()=>{
+  transition.classList.remove('show');
+  changing=false;
+ },3900);
+}
+
+function next(){
+ if(page<scenes.length-1)changePage(page+1);
+ else restart();
+}
+function restart(){changePage(0)}
+updateProgress();
+
+// Show and hide the YouTube player.
+// Hiding it clears the iframe source, stopping playback.
+const musicPanel=document.getElementById('musicPanel');
+const musicFrame=document.getElementById('musicFrame');
+const musicToggle=document.getElementById('musicToggle');
+const songURL='https://www.youtube.com/embed/pyGU-UudvrM?rel=0&playsinline=1';
+
+function toggleMusic(){
+ if(musicPanel.classList.contains('open')){
+  hideMusic();
+ }else{
+  musicPanel.classList.add('open');
+  musicFrame.src=songURL;
+  musicToggle.textContent='♫ Hide song';
+ }
+}
+function hideMusic(){
+ musicPanel.classList.remove('open');
+ musicFrame.src='about:blank';
+ musicToggle.textContent='♫ Open song';
+}
+
+// Floating petals
+const layer=document.getElementById('effects');
+for(let i=0;i<30;i++){
+ const p=document.createElement('span');
+ p.className='petal';
+ p.textContent=['✿','❀','♡','🌸','✧'][i%5];
+ p.style.left=Math.random()*100+'vw';
+ p.style.animationDuration=(13+Math.random()*17)+'s';
+ p.style.animationDelay=(-Math.random()*28)+'s';
+ p.style.fontSize=(13+Math.random()*17)+'px';
+ layer.appendChild(p);
+}
+
+// Floating hearts
+for(let i=0;i<16;i++){
+ const h=document.createElement('span');
+ h.className='heart';
+ h.textContent=['♡','♥','✧'][i%3];
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=(12+Math.random()*13)+'s';
+ h.style.animationDelay=(-Math.random()*20)+'s';
+ layer.appendChild(h);
+}
+
+// Magical twinkles
+for(let i=0;i<32;i++){
+ const s=document.createElement('span');
+ s.className='twinkle';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.animationDelay=(-Math.random()*5)+'s';
+ s.style.animationDuration=(2+Math.random()*4)+'s';
+ layer.appendChild(s);
+}
+
+// Optional gentle chime
+let audioCtx=null,osc=null,gain=null,soundOn=false;
+document.getElementById('soundBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('soundBtn');
+ soundOn=!soundOn;
+
+ if(soundOn){
+  try{
+   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+   if(audioCtx.state==='suspended')await audioCtx.resume();
+   osc=audioCtx.createOscillator();
+   gain=audioCtx.createGain();
+   osc.type='sine';
+   osc.frequency.value=523.25;
+   gain.gain.value=.012;
+   osc.connect(gain);
+   gain.connect(audioCtx.destination);
+   osc.start();
+   btn.textContent='♫ Chime: on';
+  }catch(e){
+   soundOn=false;
+   btn.textContent='♫ Chime unavailable';
+  }
+ }else{
+  if(osc){osc.stop();osc=null}
+  btn.textContent='♫ Chime: off';
+ }
+});
+</script>
+</body>
+</html>
